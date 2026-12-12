@@ -1,0 +1,58 @@
+/* ===== Page ===== */
+body { margin: 0; font-family: Arial, sans-serif; background: #f9e6fb; color: #1e293b; }
+.container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+.container.small { max-width: 500px; background: white; padding: 30px; border-radius: 12px; }
+.header { display: flex; justify-content: space-between; align-items: center; }
+
+/* ===== Buttons ===== */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #eb25c3;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+}
+.btn-small { padding: 6px 14px; font-size: 13px; }
+.btn-red   { background: #852727; }
+.btn-gray  { background: #8b6475; }
+
+/* ===== Cards ===== */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.card img, .no-photo { width: 100%; height: 180px; object-fit: cover; }
+.no-photo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e2e8f0;
+    color: #64748b;
+}
+.card-body { padding: 16px; }
+.card-body h3 { margin: 10px 0 5px; }
+.card-body p  { margin: 4px 0; }
+.badge { background: #dbeafe; color: #1d4ed8; padding: 3px 10px; border-radius: 10px; font-size: 13px; }
+.price { font-size: 20px; font-weight: bold; margin-bottom: 12px !important; }
+
+/* ===== Forms ===== */
+label { display: block; margin-top: 12px; font-weight: bold; }
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+form .btn { margin-top: 16px; }
+.preview { width: 150px; border-radius: 8px; }
+small { display: block; color: #64748b; }

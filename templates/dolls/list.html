@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Doll Shop</h1>
+            <a href="{% url 'doll_create' %}" class="btn">+ Add doll</a>
+        </div>
+
+        <div class="cards">
+            {% for d in doll %}
+                <div class="card">
+                    {% if d.photo %}
+                        <img src="{{ d.photo.url }}" alt="{{ d.model }}">
+                    {% else %}
+                        <div class="no-photo">No photo</div>
+                    {% endif %}
+
+                    <div class="card-body">
+                        <span class="badge">{{ d.brand.name }}</span>
+                        <h3>{{ d.model }}</h3>
+                        <p>Year: {{ d.year }}</p>
+                        <p class="price">${{ d.price }}</p>
+
+                        <a href="{% url 'doll_update' d.pk %}" class="btn btn-small">Edit</a>
+                        <a href="{% url 'doll_delete' d.pk %}" class="btn btn-small btn-red">Delete</a>
+                    </div>
+                </div>
+            {% empty %}
+                <p>No dolls yet. Add one!</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

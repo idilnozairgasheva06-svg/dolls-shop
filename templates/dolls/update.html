@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container small">
+        <h1>Edit: {{ doll.brand.name }} {{ doll.model }}</h1>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <label>Brand</label>
+            <select name="brand" required>
+                {% for brand in brands %}
+                    <option value="{{ brand.pk }}" {% if brand.pk == car.brand_id %}selected{% endif %}>
+                        {{ brand.name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label>Model</label>
+            <input name="model" value="{{ doll.model }}" required>
+
+            <label>Year</label>
+            <input name="year" type="number" min="1900" value="{{ doll.year }}" required>
+
+            <label>Price ($)</label>
+            <input name="price" type="number" step="0.01" min="0" value="{{ doll.price }}" required>
+
+            <label>Photo</label>
+            {% if doll.photo %}
+                <img src="{{ doll.photo.url }}" alt="{{ doll.model }}" class="preview">
+            {% endif %}
+            <input name="photo" type="file" accept="image/*">
+            <small>Leave empty to keep the old photo.</small>
+
+            <button type="submit" class="btn">Save changes</button>
+            <a href="{% url 'doll_list' %}" class="btn btn-gray">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container small">
+        <h1>Delete doll</h1>
+        <p>Are you sure you want to delete <b>{{ doll.brand.name }} {{ doll.model }}</b>?</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-red">Yes, delete</button>
+            <a href="{% url 'doll_list' %}" class="btn btn-gray">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>
